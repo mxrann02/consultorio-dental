@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica: acentos, que se vea bien en celular y el título de la pestaña -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Dental Sonrisa Clara</title>
+
+  <!-- ===== ESTILOS (CSS): aquí se decide cómo se ve todo ===== -->
+  <style>
+    /* Colores de la marca. Si los cambias aquí, cambian en toda la página */
+    :root {
+      --azul: #0e6e8c;
+      --azul-oscuro: #0a4d63;
+      --menta: #e6f5f3;
+      --texto: #1f2d33;
+      --gris: #5b6b72;
+      --blanco: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    /* Contenedor para que el contenido no quede pegado a las orillas */
+    .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    /* ----- Menú de arriba ----- */
+    header {
+      background: var(--blanco);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header .contenedor {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; padding-bottom: 14px;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--azul); text-decoration: none; }
+    .logo span { color: var(--texto); font-weight: 400; }
+    nav a { margin-left: 18px; color: var(--gris); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--azul); }
+
+    /* ----- Portada (lo primero que se ve) ----- */
+    .portada {
+      background: linear-gradient(135deg, var(--menta), #ffffff);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .portada h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
+    .portada p { color: var(--gris); font-size: 1.1rem; max-width: 560px; margin: 0 auto 28px; }
+
+    /* Botones */
+    .boton {
+      display: inline-block;
+      background: var(--azul); color: var(--blanco);
+      padding: 14px 28px; border-radius: 30px;
+      text-decoration: none; font-weight: 600;
+    }
+    .boton:hover { background: var(--azul-oscuro); }
+    .boton-claro { background: var(--blanco); color: var(--azul); }
+    .boton-claro:hover { background: var(--menta); }
+
+    /* Títulos de cada sección */
+    section { padding: 70px 0; }
+    .titulo { text-align: center; font-size: 1.8rem; margin-bottom: 10px; }
+    .subtitulo { text-align: center; color: var(--gris); margin-bottom: 40px; }
+
+    /* ----- Tarjetas de servicios ----- */
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid #e3ecee; border-radius: 14px;
+      padding: 26px;
+    }
+    .tarjeta h3 { color: var(--azul); margin-bottom: 8px; }
+    .tarjeta p { color: var(--gris); font-size: 0.95rem; }
+    .precio { margin-top: 12px; font-weight: 600; color: var(--texto); }
+
+    /* ----- Por qué elegirnos ----- */
+    .fondo-menta { background: var(--menta); }
+    .razones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
+    .numero { font-size: 2.2rem; font-weight: 700; color: var(--azul); }
+
+    /* ----- Horario y ubicación ----- */
+    .dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 0; border-bottom: 1px solid #e3ecee; }
+    td:last-child { text-align: right; color: var(--gris); }
+    .mapa {
+      background: #dfeef1; border-radius: 14px; min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gris); text-align: center; padding: 20px;
+    }
+
+    /* ----- Llamado final ----- */
+    .contacto { background: var(--azul); color: var(--blanco); text-align: center; }
+    .contacto p { opacity: 0.9; margin-bottom: 26px; }
+
+    /* ----- Pie de página ----- */
+    footer { background: var(--texto); color: #b9c6cb; text-align: center; padding: 24px 0; font-size: 0.85rem; }
+
+    /* ----- Botón flotante de WhatsApp ----- */
+    .whatsapp {
+      position: fixed; right: 20px; bottom: 20px;
+      background: #25d366; color: var(--blanco);
+      padding: 14px 20px; border-radius: 30px;
+      text-decoration: none; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* En celular: ocultamos el menú y hacemos el título más chico */
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .portada h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== MENÚ ===== -->
+  <header>
+    <div class="contenedor">
+      <a href="#" class="logo">Sonrisa Clara <span>Dental</span></a>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#horario">Horario</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <div class="portada">
+    <div class="contenedor">
+      <h1>Tu sonrisa en manos expertas</h1>
+      <p>Atención dental para toda la familia, sin dolor y con citas puntuales. Primera valoración gratis.</p>
+      <!-- Cambia el número: 52 + lada + número, sin espacios -->
+      <a class="boton" href="https://wa.me/526620000000?text=Hola,%20quiero%20agendar%20una%20cita">Agenda tu cita</a>
+    </div>
+  </div>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios">
+    <div class="contenedor">
+      <h2 class="titulo">Nuestros servicios</h2>
+      <p class="subtitulo">Todo lo que tu sonrisa necesita en un solo lugar</p>
+
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <h3>Limpieza dental</h3>
+          <p>Elimina sarro y manchas para mantener tus dientes y encías sanos.</p>
+          <p class="precio">Desde $500</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Blanqueamiento</h3>
+          <p>Dientes más blancos en una sola sesión, de forma segura.</p>
+          <p class="precio">Desde $2,500</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Ortodoncia</h3>
+          <p>Brackets y alineadores para una sonrisa derecha.</p>
+          <p class="precio">Valoración gratis</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Odontopediatría</h3>
+          <p>Atención especial y paciente para los más pequeños de la casa.</p>
+          <p class="precio">Desde $400</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POR QUÉ ELEGIRNOS ===== -->
+  <section id="nosotros" class="fondo-menta">
+    <div class="contenedor">
+      <h2 class="titulo">¿Por qué elegirnos?</h2>
+      <p class="subtitulo">La Dra. Andrea Ruiz y su equipo te atienden con calidez</p>
+
+      <div class="razones">
+        <div>
+          <div class="numero">10+</div>
+          <p>años de experiencia</p>
+        </div>
+        <div>
+          <div class="numero">2,000</div>
+          <p>pacientes atendidos</p>
+        </div>
+        <div>
+          <div class="numero">0</div>
+          <p>tiempo de espera con cita</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HORARIO Y UBICACIÓN ===== -->
+  <section id="horario">
+    <div class="contenedor">
+      <h2 class="titulo">Horario y ubicación</h2>
+      <p class="subtitulo">Te esperamos</p>
+
+      <div class="dos-columnas">
+        <table>
+          <tr><td>Lunes a viernes</td><td>9:00 a 19:00</td></tr>
+          <tr><td>Sábado</td><td>9:00 a 14:00</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+        <!-- Aquí después puedes pegar el mapa de Google Maps -->
+        <div class="mapa">Av. Ejemplo #123, Col. Centro<br>(aquí va el mapa)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LLAMADO FINAL ===== -->
+  <section id="contacto" class="contacto">
+    <div class="contenedor">
+      <h2 class="titulo">¿Listo para sonreír?</h2>
+      <p>Escríbenos por WhatsApp y agenda tu primera valoración gratis.</p>
+      <a class="boton boton-claro" href="https://wa.me/526620000000?text=Hola,%20quiero%20agendar%20una%20cita">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer>
+    © 2026 Clínica Dental Sonrisa Clara · Negocio ficticio, página de práctica
+  </footer>
+
+  <!-- Botón verde que siempre se queda abajo a la derecha -->
+  <a class="whatsapp" href="https://wa.me/526620000000">WhatsApp</a>
+
+</body>
+</html>
