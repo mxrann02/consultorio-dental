@@ -1,242 +1,317 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Configuración básica: acentos, que se vea bien en celular y el título de la pestaña -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clínica Dental Sonrisa Clara</title>
+  <title>Sonrisa Clara | Consultorio dental en San Luis Río Colorado</title>
+  <meta name="description" content="Consultorio dental familiar. Limpieza, blanqueamiento, ortodoncia, urgencias y odontopediatría. Agenda por WhatsApp.">
 
-  <!-- ===== ESTILOS (CSS): aquí se decide cómo se ve todo ===== -->
-  <style>
-    /* Colores de la marca. Si los cambias aquí, cambian en toda la página */
-    :root {
-      --azul: #0e6e8c;
-      --azul-oscuro: #0a4d63;
-      --menta: #e6f5f3;
-      --texto: #1f2d33;
-      --gris: #5b6b72;
-      --blanco: #ffffff;
-    }
+  <!-- Tipografía: Onest (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--texto);
-      line-height: 1.6;
-    }
-
-    /* Contenedor para que el contenido no quede pegado a las orillas */
-    .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-
-    /* ----- Menú de arriba ----- */
-    header {
-      background: var(--blanco);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      position: sticky; top: 0; z-index: 10;
-    }
-    header .contenedor {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 14px; padding-bottom: 14px;
-    }
-    .logo { font-size: 1.3rem; font-weight: 700; color: var(--azul); text-decoration: none; }
-    .logo span { color: var(--texto); font-weight: 400; }
-    nav a { margin-left: 18px; color: var(--gris); text-decoration: none; font-size: 0.95rem; }
-    nav a:hover { color: var(--azul); }
-
-    /* ----- Portada (lo primero que se ve) ----- */
-    .portada {
-      background: linear-gradient(135deg, var(--menta), #ffffff);
-      padding: 80px 0;
-      text-align: center;
-    }
-    .portada h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
-    .portada p { color: var(--gris); font-size: 1.1rem; max-width: 560px; margin: 0 auto 28px; }
-
-    /* Botones */
-    .boton {
-      display: inline-block;
-      background: var(--azul); color: var(--blanco);
-      padding: 14px 28px; border-radius: 30px;
-      text-decoration: none; font-weight: 600;
-    }
-    .boton:hover { background: var(--azul-oscuro); }
-    .boton-claro { background: var(--blanco); color: var(--azul); }
-    .boton-claro:hover { background: var(--menta); }
-
-    /* Títulos de cada sección */
-    section { padding: 70px 0; }
-    .titulo { text-align: center; font-size: 1.8rem; margin-bottom: 10px; }
-    .subtitulo { text-align: center; color: var(--gris); margin-bottom: 40px; }
-
-    /* ----- Tarjetas de servicios ----- */
-    .tarjetas {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .tarjeta {
-      background: var(--blanco);
-      border: 1px solid #e3ecee; border-radius: 14px;
-      padding: 26px;
-    }
-    .tarjeta h3 { color: var(--azul); margin-bottom: 8px; }
-    .tarjeta p { color: var(--gris); font-size: 0.95rem; }
-    .precio { margin-top: 12px; font-weight: 600; color: var(--texto); }
-
-    /* ----- Por qué elegirnos ----- */
-    .fondo-menta { background: var(--menta); }
-    .razones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
-    .numero { font-size: 2.2rem; font-weight: 700; color: var(--azul); }
-
-    /* ----- Horario y ubicación ----- */
-    .dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-    table { width: 100%; border-collapse: collapse; }
-    td { padding: 10px 0; border-bottom: 1px solid #e3ecee; }
-    td:last-child { text-align: right; color: var(--gris); }
-    .mapa {
-      background: #dfeef1; border-radius: 14px; min-height: 220px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--gris); text-align: center; padding: 20px;
-    }
-
-    /* ----- Llamado final ----- */
-    .contacto { background: var(--azul); color: var(--blanco); text-align: center; }
-    .contacto p { opacity: 0.9; margin-bottom: 26px; }
-
-    /* ----- Pie de página ----- */
-    footer { background: var(--texto); color: #b9c6cb; text-align: center; padding: 24px 0; font-size: 0.85rem; }
-
-    /* ----- Botón flotante de WhatsApp ----- */
-    .whatsapp {
-      position: fixed; right: 20px; bottom: 20px;
-      background: #25d366; color: var(--blanco);
-      padding: 14px 20px; border-radius: 30px;
-      text-decoration: none; font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-
-    /* En celular: ocultamos el menú y hacemos el título más chico */
-    @media (max-width: 640px) {
-      nav { display: none; }
-      .portada h1 { font-size: 1.8rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
+  <!-- ===== BARRA SUPERIOR: datos rápidos ===== -->
+  <div class="barra-datos">
+    <div class="contenedor barra-datos-fila">
+      <!-- script.js escribe aquí si está abierto o cerrado -->
+      <p id="estado-hoy" class="estado">Horario de hoy</p>
+      <p class="barra-direccion">Calle Ejemplo 123, Centro, San Luis Río Colorado</p>
+    </div>
+  </div>
+
   <!-- ===== MENÚ ===== -->
-  <header>
-    <div class="contenedor">
-      <a href="#" class="logo">Sonrisa Clara <span>Dental</span></a>
-      <nav>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#horario">Horario</a>
-        <a href="#contacto">Contacto</a>
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado-fila">
+      <a href="#inicio" class="logo" aria-label="Sonrisa Clara, inicio">
+        <!-- Logo hecho con SVG: contorno de un diente -->
+        <svg class="logo-marca" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M9.5 4.5c-3.6 0-6 2.9-6 6.6 0 3.2 1.4 5.3 2.3 7.6.9 2.4 1.1 5.4 1.8 7.6.5 1.6 1.4 2.2 2.3 2.2 1.3 0 1.8-1.3 2.2-3.1.5-2.4 1-5.1 3.9-5.1s3.4 2.7 3.9 5.1c.4 1.8.9 3.1 2.2 3.1.9 0 1.8-.6 2.3-2.2.7-2.2.9-5.2 1.8-7.6.9-2.3 2.3-4.4 2.3-7.6 0-3.7-2.4-6.6-6-6.6-2.6 0-4.1 1.4-6.5 1.4S12.1 4.5 9.5 4.5z"/>
+        </svg>
+        <span>Sonrisa Clara</span>
+      </a>
+
+      <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
+        <span></span><span></span>
+      </button>
+
+      <nav class="navegacion" id="navegacion">
+        <a href="#precios">Tratamientos y precios</a>
+        <a href="#doctora">La doctora</a>
+        <a href="#primera-visita">Primera visita</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita" class="boton boton-tinta" target="_blank" rel="noopener">Agendar cita</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== PORTADA ===== -->
-  <div class="portada">
-    <div class="contenedor">
-      <h1>Tu sonrisa en manos expertas</h1>
-      <p>Atención dental para toda la familia, sin dolor y con citas puntuales. Primera valoración gratis.</p>
-      <!-- Cambia el número: 52 + lada + número, sin espacios -->
-      <a class="boton" href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita">Agenda tu cita</a>
-    </div>
-  </div>
+  <main>
 
-  <!-- ===== SERVICIOS ===== -->
-  <section id="servicios">
-    <div class="contenedor">
-      <h2 class="titulo">Nuestros servicios</h2>
-      <p class="subtitulo">Todo lo que tu sonrisa necesita en un solo lugar</p>
+    <!-- ===== PORTADA con selector "¿Qué te trae hoy?" ===== -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-grid">
 
-      <div class="tarjetas">
-        <div class="tarjeta">
-          <h3>Limpieza dental</h3>
-          <p>Elimina sarro y manchas para mantener tus dientes y encías sanos.</p>
-          <p class="precio">Desde $500</p>
+        <div class="portada-texto">
+          <h1 class="entrada">Una consulta tranquila, sin prisas y sin sorpresas en el precio.</h1>
+          <p class="entrada">Consultorio dental familiar en el centro de San Luis Río Colorado. Atendemos adultos y niños, con cita y con urgencias el mismo día.</p>
+          <ul class="datos-confianza entrada">
+            <li><strong>12 años</strong> atendiendo familias de la ciudad</li>
+            <li><strong>Valoración sin costo</strong> en tu primera visita</li>
+            <li><strong>Pagos a meses</strong> en tratamientos largos</li>
+          </ul>
         </div>
-        <div class="tarjeta">
-          <h3>Blanqueamiento</h3>
-          <p>Dientes más blancos en una sola sesión, de forma segura.</p>
-          <p class="precio">Desde $2,500</p>
+
+        <!-- Panel interactivo: script.js cambia el contenido al elegir un motivo -->
+        <div class="selector entrada" id="selector">
+          <p class="selector-pregunta" id="selector-pregunta">¿Qué te trae hoy?</p>
+
+          <div class="selector-opciones" role="tablist" aria-labelledby="selector-pregunta">
+            <button class="opcion activa" role="tab" aria-selected="true" data-motivo="dolor">Tengo dolor</button>
+            <button class="opcion" role="tab" aria-selected="false" data-motivo="limpieza">Limpieza</button>
+            <button class="opcion" role="tab" aria-selected="false" data-motivo="blanqueamiento">Blanqueamiento</button>
+            <button class="opcion" role="tab" aria-selected="false" data-motivo="ortodoncia">Ortodoncia</button>
+            <button class="opcion" role="tab" aria-selected="false" data-motivo="ninos">Para mi hijo</button>
+          </div>
+
+          <div class="selector-detalle" id="selector-detalle" role="tabpanel" aria-live="polite">
+            <h2 id="detalle-titulo">Te atendemos hoy mismo</h2>
+            <p id="detalle-texto">Escríbenos y te damos el primer espacio libre del día. Primero quitamos el dolor; después vemos con calma qué tratamiento necesitas.</p>
+
+            <dl class="detalle-datos">
+              <div>
+                <dt>Duración</dt>
+                <dd id="detalle-duracion">30 a 45 min</dd>
+              </div>
+              <div>
+                <dt>Costo</dt>
+                <dd id="detalle-costo">Desde $350</dd>
+              </div>
+            </dl>
+
+            <a id="detalle-boton" class="boton boton-tinta boton-ancho" target="_blank" rel="noopener"
+               href="https://wa.me/526531124779?text=Hola,%20tengo%20dolor%20y%20quisiera%20una%20cita%20urgente">
+              <svg class="icono-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.6z"/></svg>
+              <span id="detalle-boton-texto">Pedir cita urgente</span>
+            </a>
+          </div>
         </div>
-        <div class="tarjeta">
-          <h3>Ortodoncia</h3>
-          <p>Brackets y alineadores para una sonrisa derecha.</p>
-          <p class="precio">Valoración gratis</p>
+
+      </div>
+    </section>
+
+    <!-- ===== TRATAMIENTOS Y PRECIOS (lista, como en un consultorio real) ===== -->
+    <section class="seccion" id="precios">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Tratamientos y precios</h2>
+          <p>Precios de referencia. En tu valoración te damos el presupuesto exacto por escrito antes de empezar.</p>
         </div>
-        <div class="tarjeta">
-          <h3>Odontopediatría</h3>
-          <p>Atención especial y paciente para los más pequeños de la casa.</p>
-          <p class="precio">Desde $400</p>
+
+        <ul class="lista-precios">
+          <li>
+            <div>
+              <h3>Consulta de urgencia</h3>
+              <p>Revisión, radiografía y alivio del dolor.</p>
+            </div>
+            <p class="precio">$350</p>
+          </li>
+          <li>
+            <div>
+              <h3>Limpieza dental</h3>
+              <p>Retiro de sarro y pulido. Recomendada cada 6 meses.</p>
+            </div>
+            <p class="precio">$500</p>
+          </li>
+          <li>
+            <div>
+              <h3>Resina (empaste)</h3>
+              <p>Reparación de caries del color de tu diente.</p>
+            </div>
+            <p class="precio">desde $700</p>
+          </li>
+          <li>
+            <div>
+              <h3>Blanqueamiento en consultorio</h3>
+              <p>Una sesión de 60 minutos con resultados el mismo día.</p>
+            </div>
+            <p class="precio">$2,500</p>
+          </li>
+          <li>
+            <div>
+              <h3>Ortodoncia con brackets</h3>
+              <p>Mensualidades fijas durante el tratamiento.</p>
+            </div>
+            <p class="precio">desde $900 al mes</p>
+          </li>
+          <li>
+            <div>
+              <h3>Odontopediatría</h3>
+              <p>Revisión, limpieza y selladores para niños.</p>
+            </div>
+            <p class="precio">desde $400</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== LA DOCTORA ===== -->
+    <section class="seccion seccion-agua" id="doctora">
+      <div class="contenedor doctora-grid">
+        <!-- Cuando tengas una foto, guárdala como img/doctora.jpg y quita la clase "sin-foto" -->
+        <figure class="doctora-foto sin-foto">
+          <img src="img/doctora.jpg" alt="Dra. Georgina Armenta en su consultorio" onerror="this.remove()">
+          <span class="monograma" aria-hidden="true">GA</span>
+        </figure>
+
+        <div class="doctora-texto">
+          <h2>Dra. Georgina Armenta</h2>
+          <p class="doctora-cargo">Cirujana dentista, odontología restauradora</p>
+          <p>Abrí Sonrisa Clara para que ir al dentista dejara de ser algo que se pospone. Aquí te explico cada paso antes de hacerlo, te digo cuánto va a costar y no te recomiendo tratamientos que no necesitas.</p>
+          <p>Atiendo personalmente cada cita, desde la primera valoración hasta el seguimiento.</p>
+          <ul class="credenciales">
+            <li>Cédula profesional 00000000 (ejemplo)</li>
+            <li>Egresada de la Facultad de Odontología</li>
+            <li>Actualización continua en estética dental</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== POR QUÉ ELEGIRNOS ===== -->
-  <section id="nosotros" class="fondo-menta">
-    <div class="contenedor">
-      <h2 class="titulo">¿Por qué elegirnos?</h2>
-      <p class="subtitulo">La Dra. Marian Beltran y su equipo te atienden con calidez</p>
+    <!-- ===== PRIMERA VISITA (es un proceso real, por eso lleva números) ===== -->
+    <section class="seccion" id="primera-visita">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Cómo es tu primera visita</h2>
+          <p>Sin sorpresas: sabes qué va a pasar desde que nos escribes.</p>
+        </div>
 
-      <div class="razones">
-        <div>
-          <div class="numero">10+</div>
-          <p>años de experiencia</p>
+        <ol class="pasos">
+          <li>
+            <h3>Nos escribes</h3>
+            <p>Por WhatsApp eliges día y hora. Te confirmamos en minutos.</p>
+          </li>
+          <li>
+            <h3>Valoración</h3>
+            <p>Revisamos tu boca con calma y resolvemos tus dudas. No tiene costo.</p>
+          </li>
+          <li>
+            <h3>Presupuesto por escrito</h3>
+            <p>Te explicamos las opciones y el precio de cada una. Tú decides.</p>
+          </li>
+          <li>
+            <h3>Tratamiento</h3>
+            <p>Empezamos cuando tú quieras, en el mismo día o en otra cita.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== OPINIONES ===== -->
+    <section class="seccion seccion-porcelana" id="opiniones">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Lo que dicen los pacientes</h2>
+          <p class="nota">Opiniones de ejemplo para esta página de demostración.</p>
         </div>
-        <div>
-          <div class="numero">2,000</div>
-          <p>pacientes atendidos</p>
-        </div>
-        <div>
-          <div class="numero">0</div>
-          <p>tiempo de espera con cita</p>
+
+        <div class="opiniones">
+          <blockquote class="opinion opinion-grande">
+            <p>Le tenía pánico al dentista desde niña. La doctora me explicó todo antes de empezar y fue la primera vez que salí tranquila de una consulta.</p>
+            <footer>Laura G., limpieza y resinas</footer>
+          </blockquote>
+          <blockquote class="opinion">
+            <p>Llevé a mis dos hijos y les tuvo muchísima paciencia. Ahora ellos piden ir.</p>
+            <footer>Ricardo M., odontopediatría</footer>
+          </blockquote>
+          <blockquote class="opinion">
+            <p>Me dieron el presupuesto por escrito y no cambió ni un peso.</p>
+            <footer>Ana P., ortodoncia</footer>
+          </blockquote>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== HORARIO Y UBICACIÓN ===== -->
-  <section id="horario">
-    <div class="contenedor">
-      <h2 class="titulo">Horario y ubicación</h2>
-      <p class="subtitulo">Te esperamos</p>
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
+    <section class="seccion" id="preguntas">
+      <div class="contenedor preguntas-grid">
+        <div class="seccion-encabezado alineado-izq">
+          <h2>Preguntas frecuentes</h2>
+          <p>Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+        </div>
 
-      <div class="dos-columnas">
-        <table>
-          <tr><td>Lunes a viernes</td><td>9:00 a 19:00</td></tr>
-          <tr><td>Sábado</td><td>9:00 a 14:00</td></tr>
-          <tr><td>Domingo</td><td>Cerrado</td></tr>
-        </table>
-        <!-- Aquí después puedes pegar el mapa de Google Maps -->
-        <div class="mapa">Av. Ejemplo #123, Col. Centro<br>(aquí va el mapa)</div>
+        <div class="preguntas">
+          <div class="pregunta">
+            <button class="pregunta-boton" aria-expanded="false">¿La valoración de verdad no tiene costo?</button>
+            <div class="pregunta-respuesta"><p>Sí. En tu primera visita revisamos tu boca y te damos un presupuesto. Solo pagas si decides hacer algún tratamiento.</p></div>
+          </div>
+          <div class="pregunta">
+            <button class="pregunta-boton" aria-expanded="false">¿Atienden urgencias el mismo día?</button>
+            <div class="pregunta-respuesta"><p>Sí, en horario de consultorio. Escríbenos y te damos el primer espacio disponible.</p></div>
+          </div>
+          <div class="pregunta">
+            <button class="pregunta-boton" aria-expanded="false">¿Qué formas de pago aceptan?</button>
+            <div class="pregunta-respuesta"><p>Efectivo, tarjeta de débito y crédito, y transferencia. Los tratamientos largos se pueden pagar en mensualidades.</p></div>
+          </div>
+          <div class="pregunta">
+            <button class="pregunta-boton" aria-expanded="false">¿Desde qué edad atienden a niños?</button>
+            <div class="pregunta-respuesta"><p>Desde que les sale el primer diente. Recomendamos la primera revisión alrededor del año de edad.</p></div>
+          </div>
+          <div class="pregunta">
+            <button class="pregunta-boton" aria-expanded="false">¿Duele el tratamiento?</button>
+            <div class="pregunta-respuesta"><p>Usamos anestesia local en todo lo que pueda causar molestia, y te avisamos antes de cada paso.</p></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== LLAMADO FINAL ===== -->
-  <section id="contacto" class="contacto">
-    <div class="contenedor">
-      <h2 class="titulo">¿Listo para sonreír?</h2>
-      <p>Escríbenos por WhatsApp y agenda tu primera valoración gratis.</p>
-      <a class="boton boton-claro" href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita">Escribir por WhatsApp</a>
-    </div>
-  </section>
+    <!-- ===== UBICACIÓN Y HORARIO ===== -->
+    <section class="seccion seccion-tinta" id="ubicacion">
+      <div class="contenedor ubicacion-grid">
+        <div>
+          <h2>Ubicación y horario</h2>
+          <p class="ubicacion-direccion">Calle Ejemplo 123, Centro<br>San Luis Río Colorado, Sonora</p>
+
+          <!-- script.js resalta el día de hoy -->
+          <table class="horario" id="horario">
+            <tbody>
+              <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>9:00 a 19:00</td></tr>
+              <tr data-dias="6"><th scope="row">Sábado</th><td>9:00 a 14:00</td></tr>
+              <tr data-dias="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+
+          <a class="boton boton-lima" href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        </div>
+
+        <!-- Mapa de Google (no necesita clave) -->
+        <div class="mapa">
+          <iframe title="Mapa de San Luis Río Colorado" loading="lazy"
+            src="https://www.google.com/maps?q=San+Luis+R%C3%ADo+Colorado,+Sonora&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- ===== PIE DE PÁGINA ===== -->
-  <footer>
-    © 2026 Clínica Dental Sonrisa Clara · Negocio ficticio, página de práctica
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <p>Sonrisa Clara, consultorio dental. Negocio ficticio.</p>
+      <p>Diseño y desarrollo: Marian Beltran</p>
+    </div>
   </footer>
 
-  <!-- Botón verde que siempre se queda abajo a la derecha -->
-  <a class="whatsapp" href="https://wa.me/526620000000">WhatsApp</a>
+  <!-- Botón fijo de WhatsApp -->
+  <a class="whatsapp-fijo" href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+    <svg class="icono-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.6z"/></svg>
+    <span>Agendar</span>
+  </a>
 
+  <script src="script.js"></script>
 </body>
 </html>
