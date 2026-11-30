@@ -141,7 +141,15 @@ const horario = {
   6: [9, 14]
 };
 
-const ahora = new Date();
+// Hora del negocio: siempre usamos la hora de Sonora (America/Hermosillo),
+// aunque quien visite la página esté en otra ciudad o en Estados Unidos.
+// toLocaleString convierte la hora actual a la zona de Sonora y new Date la vuelve a leer.
+const ZONA_NEGOCIO = "America/Hermosillo";
+function horaDelNegocio() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: ZONA_NEGOCIO }));
+}
+
+const ahora = horaDelNegocio();
 const diaHoy = ahora.getDay();
 const horaHoy = ahora.getHours() + ahora.getMinutes() / 60;
 
