@@ -3,6 +3,19 @@
    Paleta: porcelana, tinta, agua, salvia y lima pálida.
    ========================================================= */
 
+/* ===== FUENTES =====
+   Guardadas en la carpeta fuentes/ (licencia SIL OFL, ver fuentes/LICENCIA-OFL.txt).
+   Las cargamos desde nuestro propio sitio y no desde Google, así el navegador
+   del visitante no manda sus datos a otra empresa. */
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fuentes/onest.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ----- 1. Variables (colores y medidas) ----- */
 :root {
   --porcelana: #f6f8f7;
@@ -140,7 +153,7 @@ a:focus-visible, button:focus-visible {
 
 .detalle-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
 .detalle-datos div { background: var(--blanco); border-radius: 10px; padding: 12px 14px; }
-.detalle-datos dt { font-size: 0.85rem; color: var(--salvia); }
+.detalle-datos dt { font-size: 0.85rem; color: var(--tinta-suave); }
 .detalle-datos dd { font-weight: 600; font-size: 1.1rem; }
 
 /* Transición al cambiar de motivo (la activa script.js) */
@@ -230,7 +243,7 @@ a:focus-visible, button:focus-visible {
 .opinion p { font-size: 1.1rem; line-height: 1.5; }
 .opinion-grande { background: var(--tinta); color: var(--blanco); }
 .opinion-grande p { font-size: 1.45rem; letter-spacing: -0.015em; line-height: 1.4; }
-.opinion footer { font-size: 0.92rem; color: var(--salvia); font-weight: 500; }
+.opinion footer { font-size: 0.92rem; color: var(--tinta-suave); font-weight: 500; }
 .opinion-grande footer { color: var(--agua); }
 
 /* ----- 12. Preguntas frecuentes ----- */
@@ -276,8 +289,15 @@ a:focus-visible, button:focus-visible {
 }
 .horario tr.hoy td { color: var(--blanco); font-weight: 600; }
 
-.mapa { border-radius: var(--radio-grande); overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--tinta-suave); }
-.mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.35); }
+/* Mapa dibujado con SVG; al tocarlo abre Google Maps */
+.mapa { position: relative; display: block; border-radius: var(--radio-grande); overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--agua-clara); color: var(--tinta); text-decoration: none; }
+.mapa svg { width: 100%; height: 100%; display: block; }
+.mapa-calle { stroke: var(--blanco); stroke-width: 10; fill: none; }
+.mapa-avenida { stroke: var(--lima); stroke-width: 16; fill: none; }
+.mapa-parque { fill: var(--agua); }
+.mapa-pin { fill: var(--tinta); }
+.mapa-boton { position: absolute; left: 16px; bottom: 16px; background: var(--tinta); color: var(--blanco); font-weight: 600; padding: 10px 16px; border-radius: 999px; }
+.mapa:hover .mapa-boton, .mapa:focus-visible .mapa-boton { background: var(--tinta-suave); }
 
 /* ----- 14. Pie de página ----- */
 .pie { background: #0d272c; color: #9db6b2; font-size: 0.92rem; padding: 28px 0 96px; }
@@ -288,13 +308,13 @@ a:focus-visible, button:focus-visible {
   position: fixed; right: 20px; bottom: 20px; z-index: 50;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 13px 20px;
-  background: #1fa855; color: var(--blanco);
+  background: #137a3e; color: var(--blanco);  /* verde WhatsApp oscurecido para buen contraste */
   border-radius: 999px;
   text-decoration: none; font-weight: 600;
   box-shadow: 0 10px 24px -8px rgba(0,0,0,.35);
   transition: background-color .2s;
 }
-.whatsapp-fijo:hover { background: #178a45; }
+.whatsapp-fijo:hover { background: #0f6633; }
 
 /* ----- 16. Tablet y celular ----- */
 @media (max-width: 960px) {
@@ -340,3 +360,28 @@ a:focus-visible, button:focus-visible {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .entrada { opacity: 1; transform: none; }
 }
+
+
+/* ===== ACCESIBILIDAD: enlace "Saltar al contenido" =====
+   Está escondido arriba y aparece solo al navegar con la tecla Tab. */
+.saltar { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--tinta); color: var(--porcelana); padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+/* ===== PIE: enlaces legales ===== */
+.pie-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+.pie-legal a { color: #e7f1ef; }
+.pie-nota { flex-basis: 100%; }
+
+/* Nota corta junto a los botones de WhatsApp */
+.nota-privacidad { font-size: 0.86rem; margin-top: 12px; }
+.nota-privacidad a { color: inherit; }
+
+/* ===== PÁGINAS LEGALES (aviso de privacidad y términos) ===== */
+.legal { max-width: 68ch; padding: 56px 0 88px; color: var(--tinta); }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 8px; }
+.legal h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+.legal p { margin-bottom: 12px; line-height: 1.65; }
+.legal a { color: var(--tinta); }
+.legal-fecha { color: var(--tinta-suave); }
+.legal-aviso-demo { background: var(--agua-clara); border-left: 4px solid var(--tinta); padding: 16px 20px; margin: 24px 0 8px; }
+.legal-volver { color: inherit; font-weight: 600; }
