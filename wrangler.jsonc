@@ -1,0 +1,9 @@
+// Configuracion para publicar esta pagina en Cloudflare (Workers con archivos estaticos).
+// "directory": "." significa que los archivos de la pagina estan en la raiz del repositorio.
+{
+  "name": "consultorio-dental",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "."
+  }
+}
